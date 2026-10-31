@@ -1,7 +1,9 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
-  dotfiles = "${config.home.homeDirectory}/.dotfiles";
+  herdrConfig = builtins.replaceStrings
+    [ ''default_shell = "zsh"'' ]
+    [ ''default_shell = "${pkgs.zsh}/bin/zsh"'' ]
+    (builtins.readFile ../files/herdr/config.toml);
 in {
-  home.file.".config/herdr/config.toml".source =
-      config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/files/herdr/config.toml";
+  home.file.".config/herdr/config.toml".text = herdrConfig;
 }
