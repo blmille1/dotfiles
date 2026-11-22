@@ -16,6 +16,32 @@ rec {
   home.username = "blmille1";
   home.homeDirectory = "/Users/blmille1";
 
+  # Generate Herdr's Pi skill from the installed CLI so it stays in sync with Herdr.
+  home.activation.herdrPiSkill = lib.hm.dag.entryAfter [ "miseSync" ] ''
+    skill_dir="$HOME/.agents/skills/herdr"
+    skill_file="$skill_dir/SKILL.md"
+    run mkdir -p "$skill_dir"
+    if [[ ! -d "$skill_dir" ]]; then
+      exit 0
+    fi
+
+    skill_tmp="$(mktemp "$skill_dir/SKILL.md.XXXXXX")"
+    trap 'rm -f "$skill_tmp"' EXIT
+    if ! ${pkgs.mise}/bin/mise exec -- herdr --skill > "$skill_tmp"; then
+      echo "Unable to generate Herdr's Pi skill" >&2
+      exit 1
+    fi
+    if ! grep -q '^name: herdr$' "$skill_tmp"; then
+      echo "Herdr returned invalid skill content" >&2
+      exit 1
+    fi
+    if [[ ! -f "$skill_file" ]] || ! cmp -s "$skill_tmp" "$skill_file"; then
+      run mv "$skill_tmp" "$skill_file"
+    fi
+    rm -f "$skill_tmp"
+    trap - EXIT
+  '';
+
   programs.zsh.profileExtra = ''
     eval "$(/opt/homebrew/bin/brew shellenv)"
   '';
