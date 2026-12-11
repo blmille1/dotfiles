@@ -1,7 +1,6 @@
 { config, lib, pkgs, ... }: {
   imports = [
     ./packages.nix
-    ./programs/atuin.nix
     ./programs/mise.nix
     ./programs/git.nix
     ./programs/delta.nix
