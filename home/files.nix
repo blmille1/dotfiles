@@ -13,4 +13,17 @@ in {
   home.file.".config/wezterm/wezterm.lua".source = link "wezterm/wezterm.lua";
   # Only references key files (~/.ssh/**); the keys themselves are not tracked.
   home.file.".ssh/config".source = link "ssh/config";
+
+  # Pi's subagent extension and its user-level agent/workflow resources.
+  home.file = {
+    ".pi/agent/extensions/subagent/index.ts".source = link "pi/agent/extensions/subagent/index.ts";
+    ".pi/agent/extensions/subagent/agents.ts".source = link "pi/agent/extensions/subagent/agents.ts";
+    ".pi/agent/agents/scout.md".source = link "pi/agent/agents/scout.md";
+    ".pi/agent/agents/planner.md".source = link "pi/agent/agents/planner.md";
+    ".pi/agent/agents/reviewer.md".source = link "pi/agent/agents/reviewer.md";
+    ".pi/agent/agents/worker.md".source = link "pi/agent/agents/worker.md";
+    ".pi/agent/prompts/implement.md".source = link "pi/agent/prompts/implement.md";
+    ".pi/agent/prompts/implement-and-review.md".source = link "pi/agent/prompts/implement-and-review.md";
+    ".pi/agent/prompts/scout-and-plan.md".source = link "pi/agent/prompts/scout-and-plan.md";
+  };
 }

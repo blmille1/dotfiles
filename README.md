@@ -130,6 +130,6 @@ nix run home-manager -- switch --flake ~/.dotfiles#<username>@<hostname>
 - `flake.nix` - pinned inputs and system/user outputs
 - `darwin/configuration.nix` - macOS system settings and Homebrew packages
 - `home/` - Home Manager modules and user configuration
-- `home/files/` - public dotfiles linked into the home directory
+- `home/files/` - public dotfiles linked into the home directory, including Pi subagent support under `home/files/pi/`
 - `secrets/home.yaml` - SOPS-encrypted personal values
 - `archive/` - older configuration retained for reference
