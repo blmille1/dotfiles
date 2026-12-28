@@ -17,7 +17,6 @@
     sops  # uses age, encrypts individual properties in files vs whole file
     tldr  # simplified, example-driven man pages (`tldr tar`)
     tree
-    wezterm
     xz    # general purpose compression, great for JSON
   ];
 }

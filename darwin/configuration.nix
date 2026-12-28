@@ -30,6 +30,7 @@
       "raspberry-pi-imager"
       "tigervnc"
       "visual-studio-code"
+      "wezterm"
     ];
 
     # Manage the already-installed Mac App Store variant. Do not replace it with
