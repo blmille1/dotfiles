@@ -4,6 +4,9 @@
   home.username = "brandon";
   home.homeDirectory = "/home/brandon";
 
+  # Blood uses the host Clang toolchain for native builds.
+  home.packages = with pkgs.llvmPackages_19; [ clang lld ];
+
   # Select this host's Borgmatic configuration from the repository.
   home.file.".config/borgmatic/config.yaml".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/files/borgmatic/iris-server.yaml";
