@@ -1,0 +1,8 @@
+[settings]
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "windows-x64"]
+
+[tools]
+"github:anomalyco/blood" = "0.0.28"
+
+[env]
+BLOOD_TOOLCHAIN = "local"
