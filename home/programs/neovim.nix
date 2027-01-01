@@ -1,5 +1,16 @@
 { pkgs, ... }:
 let
+  bloodParser = pkgs.neovimUtils.grammarToPlugin (pkgs.tree-sitter.buildGrammar {
+    language = "blood";
+    version = "0.1.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "anomalyco";
+      repo = "tree-sitter-blood";
+      rev = "53868306130cb4039580b2d12bf9d57684f93ab8";
+      hash = "sha256-5QUow1++wPsIuoDDuCIO/WQfLENPzgGqlgAFRE8BxIc=";
+    };
+  });
+
   bloodNvim = pkgs.vimUtils.buildVimPlugin {
     pname = "blood-nvim";
     version = "0.0.28";
@@ -31,6 +42,7 @@ in {
 
     plugins = with pkgs.vimPlugins; [
       bloodNvim
+      bloodParser
       {
         plugin = snacks-nvim;
         type = "lua";
@@ -63,19 +75,6 @@ in {
         type = "lua";
         config = ''
           require("nvim-treesitter").setup()
-
-          vim.api.nvim_create_autocmd("User", {
-            pattern = "TSUpdate",
-            callback = function()
-              require("nvim-treesitter.parsers").blood = {
-                install_info = {
-                  url = "https://github.com/anomalyco/tree-sitter-blood",
-                  -- Keep parser downloads pinned for reproducible installs.
-                  revision = "53868306130cb4039580b2d12bf9d57684f93ab8",
-                },
-              }
-            end,
-          })
         '';
       }
       {
